@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>منوی دیجیتال کافه طبری | CAFE TABARI</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --clr-brick-red: #A52A2A;
+            --clr-brick-red-light: #C0392B;
+            --clr-charcoal: #1A1A1A;
+            --clr-charcoal-light: #2C2C2C;
+            --clr-industrial-gray: #6B6B6B;
+            --clr-cream: #FDFBF7;
+            --clr-wood-brown: #5C3A21;
+            
+            --font-fa: 'Vazirmatn', sans-serif;
+            --font-en: 'Oswald', sans-serif;
+            --transition: all 0.25s ease;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.1);
+            --radius: 8px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            font-family: var(--font-fa);
+            background-color: var(--clr-cream);
+            color: var(--clr-charcoal);
+            line-height: 1.5;
+            overflow-x: hidden;
+            padding-bottom: 70px;
+        }
+
+        /* Subtle texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(253, 251, 247, 0.97), rgba(253, 251, 247, 0.97)),
+                repeating-linear-gradient(90deg, transparent, transparent 49px, #E0E0E0 49px, #E0E0E0 50px),
+                repeating-linear-gradient(0deg, transparent, transparent 24px, #E0E0E0 24px, #E0E0E0 25px);
+            z-index: -1;
+            opacity: 0.35;
+            pointer-events: none;
+        }
+
+        .container { 
+            width: 100%; 
+            max-width: 1000px; 
+            margin: 0 auto !important; 
+            padding: 0 16px; 
+        }
+
+        /* ===== HEADER (برگشت به حالت متنی قبلی) ===== */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(253, 251, 247, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            padding: 10px 0;
+        }
+        .header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .brand {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-decoration: none;
+        }
+        .brand-en {
+            font-family: var(--font-en);
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--clr-charcoal);
+            line-height: 1.1;
+        }
+        .brand-fa {
+            font-size: 0.75rem;
+            color: var(--clr-brick-red);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid rgba(0,0,0,0.08);
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--clr-charcoal);
+            transition: var(--transition);
+        }
+        .icon-btn:hover {
+            background: var(--clr-brick-red);
+            color: #fff;
+            border-color: var(--clr-brick-red);
+        }
+        .btn-call-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--clr-brick-red);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            padding: 8px 16px;
+            font-family: var(--font-fa);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        .btn-call-header:hover {
+            background: var(--clr-brick-red-light);
+        }
+
+        /* ===== HERO (با لوگو) ===== */
+        .hero-compact {
+            position: relative;
+            padding: 40px 0 30px;
+            text-align: center;
+        }
+        .hero-logo {
+            max-height: 140px;
+            width: auto;
+            margin: 0 auto 16px;
+            display: block;
+            mix-blend-mode: multiply; 
+        }
+        .hero-compact p {
+            font-size: 0.95rem;
+            color: var(--clr-industrial-gray);
+            max-width: 400px;
+            margin: 0 auto 12px;
+            font-weight: 500;
+        }
+        .hero-divider {
+            width: 50px;
+            height: 3px;
+            background: var(--clr-brick-red);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* ===== STICKY TABS ===== */
+        .tabs-sticky {
+            position: sticky;
+            top: 61px; /* تنظیم مجدد فاصله با هدر متنی */
+            z-index: 90;
+            background: rgba(253, 251, 247, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            padding: 8px 0;
+        }
+        .tabs-scroll {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding: 0 16px;
+            justify-content: center; /* وسط چین بودن تب‌ها */
+        }
+        .tabs-scroll::-webkit-scrollbar { display: none; }
+        
+        .tab-chip {
+            flex: 0 0 auto;
+            padding: 8px 18px;
+            border-radius: 30px;
+            border: 1px solid rgba(0,0,0,0.1);
+            background: transparent;
+            font-family: var(--font-fa);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--clr-industrial-gray);
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        .tab-chip:hover {
+            border-color: var(--clr-brick-red);
+            color: var(--clr-brick-red);
+        }
+        .tab-chip.active {
+            background: var(--clr-charcoal);
+            color: #fff;
+            border-color: var(--clr-charcoal);
+        }
+
+        /* ===== MENU LIST ===== */
+        .menu-body {
+            padding: 16px 0 40px;
+        }
+        .category-section {
+            margin-bottom: 28px;
+            scroll-margin-top: 130px;
+        }
+        .category-heading {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--clr-charcoal);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center; /* وسط چین بودن تیترها */
+            gap: 12px;
+        }
+        .category-heading::before,
+        .category-heading::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            max-width: 150px;
+            background: var(--clr-brick-red);
+        }
+        .category-heading::after {
+            background: linear-gradient(to left, var(--clr-brick-red), transparent);
+        }
+        .category-heading::before {
+            background: linear-gradient(to right, var(--clr-brick-red), transparent);
+        }
+
+        .menu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            background: #fff;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0,0,0,0.04);
+            width: 100%;
+        }
+
+        .menu-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            transition: var(--transition);
+            background: #fff;
+            justify-content: space-between;
+        }
+        .menu-row:hover {
+            background: #FAF8F5;
+        }
+
+        .menu-thumb {
+            width: 64px;
+            height: 64px;
+            border-radius: 6px;
+            object-fit: cover;
+            flex-shrink: 0;
+            background: #EEE;
+        }
+
+        .menu-info {
+            flex: 1;
+            min-width: 0;
+            text-align: right;
+            padding: 0 8px;
+        }
+        .menu-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--clr-charcoal);
+            margin-bottom: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .menu-desc {
+            font-size: 0.75rem;
+            color: var(--clr-industrial-gray);
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .menu-price {
+            flex-shrink: 0;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--clr-brick-red);
+            background: rgba(165, 42, 42, 0.06);
+            padding: 4px 10px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+        .menu-price.coming-soon {
+            color: #B8860B;
+            background: rgba(184, 134, 11, 0.08);
+            font-size: 0.75rem;
+        }
+
+        /* ===== BOTTOM BAR ===== */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 200;
+            background: rgba(253, 251, 247, 0.96);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(0,0,0,0.08);
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transform: translateY(0);
+            transition: var(--transition);
+        }
+        .bottom-bar.hidden {
+            transform: translateY(100%);
+        }
+        .bottom-call-btn {
+            flex: 1;
+            max-width: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--clr-brick-red);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            padding: 12px 20px;
+            font-family: var(--font-fa);
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(165, 42, 42, 0.3);
+        }
+        .bottom-call-btn:hover {
+            background: var(--clr-brick-red-light);
+        }
+        .bottom-info-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid rgba(0,0,0,0.1);
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: var(--clr-charcoal);
+            flex-shrink: 0;
+        }
+
+        /* ===== FOOTER & MODAL ===== */
+        .site-footer-compact {
+            text-align: center;
+            padding: 24px 16px;
+            font-size: 0.8rem;
+            color: var(--clr-industrial-gray);
+            border-top: 1px solid rgba(0,0,0,0.06);
+            margin-top: 20px;
+        }
+        .site-footer-compact strong {
+            color: var(--clr-brick-red);
+        }
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 300;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.show { display: flex; }
+        .modal-card {
+            background: var(--clr-cream);
+            border-radius: 12px;
+            padding: 24px;
+            max-width: 360px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            box-shadow: var(--shadow-md);
+        }
+        .modal-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            color: var(--clr-charcoal);
+        }
+        .modal-card p {
+            font-size: 0.9rem;
+            color: var(--clr-industrial-gray);
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--clr-industrial-gray);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (min-width: 768px) {
+            body { padding-bottom: 0; }
+            .bottom-bar { display: none; }
+            .menu-list {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 1px;
+            }
+            .menu-row {
+                border-bottom: 1px solid rgba(0,0,0,0.04);
+            }
+            .header-actions .btn-call-header span { display: inline; }
+        }
+
+        @media (max-width: 480px) {
+            .header-actions .btn-call-header span { display: none; }
+            .btn-call-header { padding: 8px 12px; }
+            .menu-thumb { width: 56px; height: 56px; }
+            .menu-name { font-size: 0.9rem; }
+            .hero-logo { max-height: 100px; }
+            .tabs-sticky { top: 61px; }
+            .tabs-scroll { justify-content: flex-start; }
+            .category-heading::before, .category-heading::after { max-width: 50px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- هدر متنی (دقیقاً طبق فایل شما) -->
+    <header class="app-header">
+        <div class="container header-row">
+            <a href="#" class="brand">
+                <span class="brand-en">CAFE TABARI</span>
+                <span class="brand-fa">کافه طبری</span>
+            </a>
+            <div class="header-actions">
+                <a href="tel:09362975454" class="btn-call-header">
+                    <span>📞</span>
+                    <span>تماس</span>
+                </a>
+                <button class="icon-btn" id="infoBtn" aria-label="اطلاعات کافه">ℹ️</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- هیرو با لوگوی وسط صفحه -->
+    <section class="hero-compact">
+        <div class="container">
+            <img src="logo.jpg" alt="لوگوی کافه طبری" class="hero-logo">
+            <p>املت، نیمرو، خوراک، قهوه و نوشیدنی‌های تازه — هر روز از ۸ صبح تا ۱۰ شب</p>
+            <div class="hero-divider"></div>
+        </div>
+    </section>
+
+    <div class="tabs-sticky">
+        <div class="tabs-scroll" id="tabsScroll"></div>
+    </div>
+
+    <main class="menu-body">
+        <div class="container" id="menuContainer"></div>
+    </main>
+
+    <footer class="site-footer-compact">
+        <p><strong>کافه طبری</strong> — خیابان فردوسی شمالی، روبه‌روی حسن رشتی</p>
+        <p style="margin-top:4px; font-size:0.75rem;">۰۹۳۶ ۲۹۷ ۵۴۵۴</p>
+    </footer>
+
+    <div class="bottom-bar" id="bottomBar">
+        <a href="tel:09362975454" class="bottom-call-btn">
+            <span>📞</span>
+            <span>تماس مستقیم با کافه</span>
+        </a>
+        <button class="bottom-info-btn" id="bottomInfoBtn" aria-label="اطلاعات">ℹ️</button>
+    </div>
+
+    <div class="modal-overlay" id="infoModal">
+        <div class="modal-card">
+            <button class="modal-close" id="modalClose" aria-label="بستن">&times;</button>
+            <h3>اطلاعات کافه طبری</h3>
+            <p>📍 خیابان فردوسی شمالی، روبه‌روی حسن رشتی</p>
+            <p>📞 ۰۹۳۶ ۲۹۷ ۵۴۵۴</p>
+            <p>⏰ هر روز از ساعت ۸ صبح تا ۱۰ شب</p>
+            <p style="margin-top:12px; font-size:0.8rem; color:var(--clr-brick-red); font-weight:700;">CAFE TABARI</p>
+        </div>
+    </div>
+
+    <script>
+        // ترتیب: املت -> نیمروها -> خوراک
+        const menuData = [
+            {
+                "category": "املت",
+                "subcategories": [
+                    {
+                        "subTitle": "",
+                        "items": [
+                            { "name": "املت ایرانی", "price": "۲۵۰,۰۰۰", "desc": "۲ عدد تخم‌مرغ، پیاز، پوره گوجه", "image": "https://images.unsplash.com/photo-1510693206972-df098062cb71?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "املت شاهپسند", "price": "۲۸۰,۰۰۰", "desc": "۲ عدد تخم‌مرغ، لوبیا", "image": "https://images.unsplash.com/photo-1494859802809-d069c3b71a8a?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "املت اسفناج (نرگسی)", "price": "۲۷۰,۰۰۰", "desc": "۲ عدد تخم‌مرغ، اسفناج، پیاز", "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "املت بادمجان", "price": "۲۰۰,۰۰۰", "desc": "۲ عدد تخم‌مرغ، بادمجان ورقه‌شده", "image": "https://images.unsplash.com/photo-1510693206972-df098062cb71?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "املت پیازچه", "price": "۲۰۰,۰۰۰", "desc": "۲ عدد تخم‌مرغ، پیازچه، ادویه مخصوص", "image": "https://images.unsplash.com/photo-1494859802809-d069c3b71a8a?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "املت شکاری", "price": "۵۸۰,۰۰۰", "desc": "۲ عدد تخم‌مرغ، سوسیس شکاری، پنیر پیتزا، قارچ", "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "املت دلشیز", "price": "۶۰۰,۰۰۰", "desc": "۲ عدد تخم‌مرغ، هات‌داگ ۹۰٪، باربیکیو، قارچ، پنیر پیتزا", "image": "https://images.unsplash.com/photo-1510693206972-df098062cb71?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "املت کوکتل ۹۰٪", "price": "۵۰۰,۰۰۰", "desc": "۲ عدد تخم‌مرغ، کوکتل ۹۰٪، قارچ، پنیر پیتزا", "image": "https://images.unsplash.com/photo-1494859802809-d069c3b71a8a?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "املت پیتزا", "price": "۶۰۰,۰۰۰", "desc": "۲ عدد تخم‌مرغ، سوسیس، قارچ، فلفل دلمه، پنیر پیتزا، ژامبون", "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "املت پیرونی", "price": "۲۰۰,۰۰۰", "desc": "۲ عدد تخم‌مرغ، ۱۰۰ گرم پیرونی، پنیر پیتزا", "image": "https://images.unsplash.com/photo-1510693206972-df098062cb71?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "املت هات‌داگ", "price": "۲۵۰,۰۰۰", "desc": "۲ عدد تخم‌مرغ، هات‌داگ ۸۰٪، پنیر پیتزا", "image": "https://images.unsplash.com/photo-1494859802809-d069c3b71a8a?q=80&w=200&auto=format&fit=crop" }
+                        ]
+                    }
+                ]
+            },
+            {
+                "category": "نیمروها",
+                "subcategories": [
+                    {
+                        "subTitle": "",
+                        "items": [
+                            { "name": "نیمرو", "price": "۱۸۰,۰۰۰", "desc": "۲ عدد تخم‌مرغ، دورچین", "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "نیمرو رست بیف", "price": "۶۱۰,۰۰۰", "desc": "۲ عدد تخم‌مرغ، ۱۰۰ گرم گوشت", "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "نیمرو بیگن", "price": "۲۹۰,۰۰۰", "desc": "۲ عدد تخم‌مرغ، بیگن برلندی، پنیر گودا", "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "نیمرو دوبل", "price": "۲۵۰,۰۰۰", "desc": "۲ عدد تخم‌مرغ، خیارشور", "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "نیمرو خرما", "price": "۲۵۰,۰۰۰", "desc": "۲ عدد تخم‌مرغ، خرما، گردو، کنجد", "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "پنیر برشته", "price": "۲۵۰,۰۰۰", "desc": "۲ عدد تخم‌مرغ، پنیر، شنوید", "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "نیمرو پیرونی", "price": "۳۰۰,۰۰۰", "desc": "۲ عدد تخم‌مرغ، پیرونی اسلایس‌شده، پنیر گودا", "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "نیمرو سیب‌زمینی", "price": "۲۸۰,۰۰۰", "desc": "۲ عدد تخم‌مرغ، سیب‌زمینی سرخ‌شده", "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "نیمرو تن", "price": "۲۵۰,۰۰۰", "desc": "۲ عدد تخم‌مرغ، تن ماهی", "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "نیمرو چریتسو", "price": "۵۱۰,۰۰۰", "desc": "۲ عدد تخم‌مرغ هم‌زده، سوسیس چریتسو", "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "نیمرو فیلد", "price": "۵۰۰,۰۰۰", "desc": "۲ عدد تخم‌مرغ، ۱۰۰ گرم فیلد مرغ", "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "سوسیس تخم‌مرغ", "price": "۲۵۰,۰۰۰", "desc": "۲ عدد تخم‌مرغ، کوکتل", "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "صبحانه ایرانی", "price": "قیمت به‌زودی", "desc": "پنیر، گردو، عسل، مربای فلفل، کره", "image": "https://images.unsplash.com/photo-1626135022151-5cc9c42c9f7d?q=80&w=200&auto=format&fit=crop" }
+                        ]
+                    }
+                ]
+            },
+            {
+                "category": "خوراک",
+                "subcategories": [
+                    {
+                        "subTitle": "",
+                        "items": [
+                            { "name": "خوراک زبان", "price": "۷۰۰,۰۰۰", "desc": "۱۰۰ گرم زبان گوساله", "image": "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "خوراک بندری", "price": "۲۰۰,۰۰۰", "desc": "خوراک سنتی و دلچسب", "image": "https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "خوراک لوبیا", "price": "۲۵۰,۰۰۰", "desc": "لوبیا پخته با ادویه‌های مخصوص", "image": "https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "خوراک عدس", "price": "۲۵۰,۰۰۰", "desc": "عدس پخته با طعم اصیل", "image": "https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=200&auto=format&fit=crop" }
+                        ]
+                    }
+                ]
+            },
+            {
+                "category": "قهوه بر پایه اسپرسو",
+                "subcategories": [
+                    {
+                        "subTitle": "",
+                        "items": [
+                            { "name": "دبل", "price": "قیمت به‌زودی", "desc": "شات دوبل اسپرسو", "image": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "سینگل", "price": "قیمت به‌زودی", "desc": "شات سینگل اسپرسو", "image": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "آمریکانو", "price": "قیمت به‌زودی", "desc": "اسپرسو با آب گرم", "image": "https://images.unsplash.com/photo-1551030173-122aabc4489c?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "لاته", "price": "قیمت به‌زودی", "desc": "اسپرسو با شیر بخارپز", "image": "https://images.unsplash.com/photo-1572442388796-11668a67e53d?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "کاپوچینو", "price": "قیمت به‌زودی", "desc": "اسپرسو، شیر و فوم شیر", "image": "https://images.unsplash.com/photo-1534778101976-62847782c213?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "موکا", "price": "قیمت به‌زودی", "desc": "ترکیب قهوه و شکلات", "image": "https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "کارامل ماکیاتو", "price": "قیمت به‌زودی", "desc": "اسپرسو، شیر و سس کارامل", "image": "https://images.unsplash.com/photo-1485808191679-5f86510681a2?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "کورتادو", "price": "قیمت به‌زودی", "desc": "اسپرسو با کمی شیر", "image": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "رومانو", "price": "قیمت به‌زودی", "desc": "اسپرسو با لیمو", "image": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=200&auto=format&fit=crop" }
+                        ]
+                    }
+                ]
+            },
+            {
+                "category": "نوشیدنی گرم",
+                "subcategories": [
+                    {
+                        "subTitle": "",
+                        "items": [
+                            { "name": "ماکا لاته", "price": "قیمت به‌زودی", "desc": "نوشیدنی گرم بر پایه شیر و ماکا", "image": "https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "شیر کاکائو", "price": "قیمت به‌زودی", "desc": "شیر گرم با کاکائو", "image": "https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "چای سیاه", "price": "قیمت به‌زودی", "desc": "چای سیاه دم‌کش", "image": "https://images.unsplash.com/photo-1576092768241-dec231879fc3?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "دمنوش", "price": "قیمت به‌زودی", "desc": "دمنوش گیاهی معطر", "image": "https://images.unsplash.com/photo-1576092768241-dec231879fc3?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "هات چاکلت", "price": "قیمت به‌زودی", "desc": "شکلات گرم غلیظ", "image": "https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "شیرعسل دارچین", "price": "قیمت به‌زودی", "desc": "شیر گرم با عسل و دارچین", "image": "https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=200&auto=format&fit=crop" }
+                        ]
+                    }
+                ]
+            },
+            {
+                "category": "قهوه سرد",
+                "subcategories": [
+                    {
+                        "subTitle": "",
+                        "items": [
+                            { "name": "آمریکانو سرد", "price": "قیمت به‌زودی", "desc": "اسپرسو و آب سرد", "image": "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "لاته سرد", "price": "قیمت به‌زودی", "desc": "اسپرسو و شیر سرد", "image": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "کارامل سرد", "price": "قیمت به‌زودی", "desc": "قهوه سرد با سس کارامل", "image": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "موکا سرد", "price": "قیمت به‌زودی", "desc": "قهوه سرد با شکلات", "image": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=200&auto=format&fit=crop" }
+                        ]
+                    }
+                ]
+            },
+            {
+                "category": "نوشیدنی سرد",
+                "subcategories": [
+                    {
+                        "subTitle": "",
+                        "items": [
+                            { "name": "لیموناد", "price": "قیمت به‌زودی", "desc": "نوشیدنی خنک با لیمو", "image": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "موهیتو", "price": "قیمت به‌زودی", "desc": "نعنا، لیمو و سودا", "image": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "بلک موهیتو", "price": "قیمت به‌زودی", "desc": "موهیتو با طعم توت سیاه", "image": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "رد موهیتو", "price": "قیمت به‌زودی", "desc": "موهیتو با طعم توت فرنگی", "image": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "شروتونیک", "price": "قیمت به‌زودی", "desc": "نوشیدنی خنک و گازدار", "image": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=200&auto=format&fit=crop" }
+                        ]
+                    }
+                ]
+            },
+            {
+                "category": "شیک",
+                "subcategories": [
+                    {
+                        "subTitle": "",
+                        "items": [
+                            { "name": "شیک نوتلا", "price": "قیمت به‌زودی", "desc": "شیک غلیظ با نوتلا", "image": "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "شیک بادام زمینی", "price": "قیمت به‌زودی", "desc": "شیک با کره بادام زمینی", "image": "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "شیک شکلات", "price": "قیمت به‌زودی", "desc": "شیک شکلاتی کلاسیک", "image": "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "شیک وانیل موز", "price": "قیمت به‌زودی", "desc": "ترکیب وانیل و موز", "image": "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "شیک توت فرنگی", "price": "قیمت به‌زودی", "desc": "شیک با توت فرنگی تازه", "image": "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "شیک لوتوس", "price": "قیمت به‌زودی", "desc": "شیک با بیسکویت لوتوس", "image": "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "شیک موز شکلات", "price": "قیمت به‌زودی", "desc": "ترکیب موز و شکلات", "image": "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "شیک هویج", "price": "قیمت به‌زودی", "desc": "شیک هویج و بستنی", "image": "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?q=80&w=200&auto=format&fit=crop" },
+                            { "name": "شیک پروتئینی", "price": "قیمت به‌زودی", "desc": "شیک حاوی پودر پروتئین", "image": "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?q=80&w=200&auto=format&fit=crop" }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        const tabsScroll = document.getElementById('tabsScroll');
+        const menuContainer = document.getElementById('menuContainer');
+        const infoBtn = document.getElementById('infoBtn');
+        const bottomInfoBtn = document.getElementById('bottomInfoBtn');
+        const infoModal = document.getElementById('infoModal');
+        const modalClose = document.getElementById('modalClose');
+        const bottomBar = document.getElementById('bottomBar');
+
+        function renderTabs() {
+            tabsScroll.innerHTML = '';
+            menuData.forEach((cat, index) => {
+                const chip = document.createElement('button');
+                chip.className = `tab-chip ${index === 0 ? 'active' : ''}`;
+                chip.textContent = cat.category;
+                chip.dataset.index = index;
+                chip.addEventListener('click', () => {
+                    tabsScroll.querySelectorAll('.tab-chip').forEach(c => c.classList.remove('active'));
+                    chip.classList.add('active');
+                    const target = document.getElementById(`cat-${index}`);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+                tabsScroll.appendChild(chip);
+            });
+        }
+
+        function renderMenu() {
+            menuContainer.innerHTML = '';
+            menuData.forEach((cat, index) => {
+                const section = document.createElement('div');
+                section.className = 'category-section';
+                section.id = `cat-${index}`;
+
+                const heading = document.createElement('h2');
+                heading.className = 'category-heading';
+                heading.textContent = cat.category;
+                section.appendChild(heading);
+
+                cat.subcategories.forEach(sub => {
+                    if (sub.subTitle) {
+                        const subLabel = document.createElement('div');
+                        subLabel.className = 'subcategory-label';
+                        subLabel.textContent = sub.subTitle;
+                        section.appendChild(subLabel);
+                    }
+
+                    const list = document.createElement('div');
+                    list.className = 'menu-list';
+
+                    sub.items.forEach(item => {
+                        const row = document.createElement('div');
+                        row.className = 'menu-row';
+
+                        const isComingSoon = item.price.includes('به‌زودی');
+                        const priceClass = isComingSoon ? 'menu-price coming-soon' : 'menu-price';
+                        const priceText = isComingSoon ? item.price : `${item.price} تومان`;
+
+                        row.innerHTML = `
+                            <img src="${item.image}" alt="${item.name}" class="menu-thumb" loading="lazy">
+                            <div class="menu-info">
+                                <div class="menu-name">${item.name}</div>
+                                <div class="menu-desc">${item.desc}</div>
+                            </div>
+                            <span class="${priceClass}">${priceText}</span>
+                        `;
+                        list.appendChild(row);
+                    });
+
+                    section.appendChild(list);
+                });
+
+                menuContainer.appendChild(section);
+            });
+        }
+
+        function setupScrollSpy() {
+            const sections = document.querySelectorAll('.category-section');
+            const chips = tabsScroll.querySelectorAll('.tab-chip');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.id;
+                        const index = parseInt(id.replace('cat-', ''));
+                        chips.forEach(c => c.classList.remove('active'));
+                        const activeChip = tabsScroll.querySelector(`.tab-chip[data-index="${index}"]`);
+                        if (activeChip) {
+                            activeChip.classList.add('active');
+                            activeChip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                        }
+                    }
+                });
+            }, { rootMargin: '-40% 0px -55% 0px' });
+
+            sections.forEach(s => observer.observe(s));
+        }
+
+        let lastScrollY = 0;
+        window.addEventListener('scroll', () => {
+            const currentY = window.scrollY;
+            if (currentY > lastScrollY && currentY > 200) {
+                if (bottomBar) bottomBar.classList.add('hidden');
+            } else {
+                if (bottomBar) bottomBar.classList.remove('hidden');
+            }
+            lastScrollY = currentY;
+        }, { passive: true });
+
+        function openModal() {
+            infoModal.classList.add('show');
+        }
+        function closeModal() {
+            infoModal.classList.remove('show');
+        }
+
+        infoBtn.addEventListener('click', openModal);
+        if (bottomInfoBtn) bottomInfoBtn.addEventListener('click', openModal);
+        modalClose.addEventListener('click', closeModal);
+        infoModal.addEventListener('click', (e) => {
+            if (e.target === infoModal) closeModal();
+        });
+
+        renderTabs();
+        renderMenu();
+        setupScrollSpy();
+    </script>
+</body>
+</html>
